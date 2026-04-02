@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Bunker 22 | Детейлинг-студия</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { red: { 600: '#FF0000', 700: '#cc0000' } },
+                    fontFamily: { sans: ['Montserrat', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #000; color: #fff; font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+        
+        /* Custom Scrollbar for horizontal scrolling */
+        .scroll-ribbon {
+            display: flex;
+            gap: 1.25rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: #FF0000 #1a1a1a;
+        }
+        .scroll-ribbon::-webkit-scrollbar { height: 8px; }
+        .scroll-ribbon::-webkit-scrollbar-track { background: #1a1a1a; border-radius: 4px; }
+        .scroll-ribbon::-webkit-scrollbar-thumb { background: #FF0000; border-radius: 4px; }
+        .scroll-ribbon::-webkit-scrollbar-thumb:hover { background: #cc0000; }
+        
+        .scroll-item {
+            flex: 0 0 auto;
+            scroll-snap-align: center;
+        }
+
+        /* Lightbox */
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        #lightbox.active { display: flex; }
+        #lightbox img, #lightbox video {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 25px rgba(255,0,0,0.2);
+        }
+        .close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            color: #fff;
+            font-size: 2.5rem;
+            cursor: pointer;
+            line-height: 1;
+            z-index: 1010;
+        }
+        .close-btn:hover { color: #FF0000; }
+    </style>
+</head>
+<body class="antialiased selection:bg-red-600/30">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-black/90 backdrop-blur border-b border-white/10 py-4">
+        <div class="container mx-auto px-5 flex flex-wrap justify-between items-center gap-4">
+            <div class="text-2xl font-bold tracking-wider uppercase text-white">BUNKER <span class="text-red-600">22</span></div>
+            <div class="flex items-center gap-4 text-sm font-medium">
+                <a href="tel:+79132125079" class="hover:text-red-600 transition">+7 913 212-50-79</a>
+                <a href="#contact" class="bg-red-600 text-white px-5 py-2 rounded-full hover:bg-red-700 transition">Записаться</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="py-20 border-b border-white/10 bg-gradient-to-b from-red-900/20 to-black">
+        <div class="container mx-auto px-5 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold uppercase mb-6">Твой автомобиль <br><span class="text-red-600">заслуживает лучшего</span></h1>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-8">Детейлинг-студия полного цикла в Барнауле. Агрессивный стиль, безупречный результат и индивидуальный подход.</p>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section class="py-16 border-b border-white/10">
+        <div class="container mx-auto px-5">
+            <h2 class="text-3xl font-bold uppercase mb-10 border-l-4 border-red-600 pl-4">Наши услуги</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Услуга 1 -->
+                <div class="bg-gray-900/50 p-6 rounded-2xl border border-white/5 hover:border-red-600/50 transition group">
+                    <div class="w-12 h-12 bg-red-600/20 text-red-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-red-600 group-hover:text-white transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Тонировка</h3>
+                    <p class="text-gray-400 text-sm">Профессиональная тонировка стекол пленками премиум-класса. Защита от солнца, посторонних взглядов и ультрафиолета.</p>
+                </div>
+                <!-- Услуга 2 -->
+                <div class="bg-gray-900/50 p-6 rounded-2xl border border-white/5 hover:border-red-600/50 transition group">
+                    <div class="w-12 h-12 bg-red-600/20 text-red-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-red-600 group-hover:text-white transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Химчистка салона</h3>
+                    <p class="text-gray-400 text-sm">Глубокая очистка всех элементов салона с использованием гипоаллергенной химии. Удаление пятен и запахов.</p>
+                </div>
+                <!-- Услуга 3 -->
+                <div class="bg-gray-900/50 p-6 rounded-2xl border border-white/5 hover:border-red-600/50 transition group">
+                    <div class="w-12 h-12 bg-red-600/20 text-red-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-red-600 group-hover:text-white transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Работа с оптикой</h3>
+                    <p class="text-gray-400 text-sm">Полировка фар, восстановление прозрачности и оклейка защитной полиуретановой бронепленкой.</p>
+                </div>
+                <!-- Услуга 4 -->
+                <div class="bg-gray-900/50 p-6 rounded-2xl border border-white/5 hover:border-red-600/50 transition group">
+                    <div class="w-12 h-12 bg-red-600/20 text-red-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-red-600 group-hover:text-white transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Антидождь</h3>
+                    <p class="text-gray-400 text-sm">Нанесение гидрофобного покрытия на стекла. Улучшает видимость в непогоду и облегчает очистку от наледи.</p>
+                </div>
+                <!-- Услуга 5 -->
+                <div class="bg-gray-900/50 p-6 rounded-2xl border border-white/5 hover:border-red-600/50 transition group">
+                    <div class="w-12 h-12 bg-red-600/20 text-red-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-red-600 group-hover:text-white transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Сухой туман</h3>
+                    <p class="text-gray-400 text-sm">Устранение неприятных запахов в салоне автомобиля на молекулярном уровне. Ароматизация салона.</p>
+                </div>
+                <!-- Услуга 6 -->
+                <div class="bg-gray-900/50 p-6 rounded-2xl border border-white/5 hover:border-red-600/50 transition group">
+                    <div class="w-12 h-12 bg-red-600/20 text-red-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-red-600 group-hover:text-white transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Защитные пленки</h3>
+                    <p class="text-gray-400 text-sm">Оклейка зон риска (ручки, пороги, фары) полиуретановой пленкой для защиты от царапин и сколов.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Прайс-лист -->
+    <section class="py-16 border-b border-white/10">
+        <div class="container mx-auto px-5 max-w-5xl">
+            <h2 class="text-3xl font-bold uppercase mb-10 border-l-4 border-red-600 pl-4">Прайс-лист</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Оптика -->
+                <div class="bg-gray-900/50 p-6 rounded-2xl border border-white/5 hover:border-red-600/50 transition">
+                    <h3 class="text-xl font-bold mb-4 text-red-600">Оптика</h3>
+                    <div class="flex justify-between mb-2 text-gray-300"><span>Полировка фар (2 шт)</span><span class="font-bold text-white">2 000 ₽</span></div>
+                    <div class="flex justify-between text-gray-300"><span>Бронеплёнка фар (1 шт)</span><span class="font-bold text-white">500 ₽</span></div>
+                </div>
+
+                <!-- Антидождь -->
+                <div class="bg-gray-900/50 p-6 rounded-2xl border border-white/5 hover:border-red-600/50 transition">
+                    <h3 class="text-xl font-bold mb-4 text-red-600">Антидождь</h3>
+                    <div class="flex justify-between mb-2 text-gray-300"><span>Передняя полусфера</span><span class="font-bold text-white">2 700 ₽</span></div>
+                    <div class="flex justify-between text-gray-300"><span>Все стекла</span><span class="font-bold text-white">1 800 ₽</span></div>
+                </div>
+
+                <!-- Тонировка -->
+                <div class="bg-gray-900/50 p-6 rounded-2xl border border-white/5 hover:border-red-600/50 transition">
+                    <h3 class="text-xl font-bold mb-4 text-red-600">Тонировка</h3>
+                    <div class="flex justify-between mb-2 text-gray-300"><span>Передняя полусфера</span><span class="font-bold text-white">от 5 500 ₽</span></div>
+                    <div class="flex justify-between mb-2 text-gray-300"><span>Задняя</span><span class="font-bold text-white">от 5 500 ₽</span></div>
+                    <div class="flex justify-between text-gray-300"><span>В круг</span><span class="font-bold text-white">от 11 000 ₽</span></div>
+                </div>
+
+                <!-- Растонировка -->
+                <div class="bg-gray-900/50 p-6 rounded-2xl border border-white/5 hover:border-red-600/50 transition">
+                    <h3 class="text-xl font-bold mb-4 text-red-600">Растонировка</h3>
+                    <div class="flex justify-between mb-2 text-gray-300"><span>Снятие</span><span class="font-bold text-white">от 1 500 ₽</span></div>
+                    <div class="flex justify-between mb-2 text-gray-300"><span>Клей (бока)</span><span class="font-bold text-white">500 ₽</span></div>
+                    <div class="flex justify-between mb-2 text-gray-300"><span>Клей (лоб)</span><span class="font-bold text-white">1 000 ₽</span></div>
+                    <div class="flex justify-between text-gray-300"><span>Клей (заднее с подогревом)</span><span class="font-bold text-white">от 1 900 ₽</span></div>
+                </div>
+
+                <!-- Химчистка -->
+                <div class="bg-gray-900/50 p-6 rounded-2xl border border-white/5 hover:border-red-600/50 transition">
+                    <h3 class="text-xl font-bold mb-4 text-red-600">Химчистка</h3>
+                    <div class="flex justify-between mb-2 text-gray-300"><span>Кожа/Велюр (без разбора)</span><span class="font-bold text-white">от 2 200 ₽</span></div>
+                    <div class="flex justify-between text-gray-300"><span>Полная (с разбором)</span><span class="font-bold text-white">от 7 500 ₽</span></div>
+                </div>
+
+                <!-- Допы -->
+                <div class="bg-gray-900/50 p-6 rounded-2xl border border-white/5 hover:border-red-600/50 transition">
+                    <h3 class="text-xl font-bold mb-4 text-red-600">Допы</h3>
+                    <div class="flex justify-between mb-2 text-gray-300"><span>Сухой туман</span><span class="font-bold text-white">470 ₽</span></div>
+                    <div class="flex justify-between text-gray-300"><span>Пленка под ручки (1 шт)</span><span class="font-bold text-white">1 700 ₽</span></div>
+                </div>
+            </div>
+
+            <!-- Бонус -->
+            <div class="mt-8 bg-red-600 rounded-2xl p-6 text-center shadow-[0_0_20px_rgba(255,0,0,0.4)]">
+                <h3 class="text-2xl md:text-3xl font-extrabold uppercase tracking-wide">Мойка дисков в подарок!</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Портфолио -->
+    <section class="py-16 border-b border-white/10">
+        <div class="container mx-auto px-5">
+            <h2 class="text-3xl font-bold uppercase mb-10 border-l-4 border-red-600 pl-4">Наши работы</h2>
+            <div class="scroll-ribbon" id="portfolio-scroll">
+                <!-- Карточки 9:16 -->
+                <div class="scroll-item w-[240px] sm:w-[280px] aspect-[9/16] bg-gray-900 rounded-xl overflow-hidden cursor-pointer border border-white/10 hover:border-red-600 transition" onclick="openLightbox('image', 'images1.jpg')">
+                    <img src="images1.jpg" class="w-full h-full object-cover pointer-events-none" alt="Работа 1">
+                </div>
+                <div class="scroll-item w-[240px] sm:w-[280px] aspect-[9/16] bg-gray-900 rounded-xl overflow-hidden cursor-pointer border border-white/10 hover:border-red-600 transition" onclick="openLightbox('image', 'images2.jpg')">
+                    <img src="images2.jpg" class="w-full h-full object-cover pointer-events-none" alt="Работа 2">
+                </div>
+                <div class="scroll-item w-[240px] sm:w-[280px] aspect-[9/16] bg-gray-900 rounded-xl overflow-hidden cursor-pointer border border-white/10 hover:border-red-600 transition" onclick="openLightbox('image', 'images3.jpg')">
+                    <img src="images3.jpg" class="w-full h-full object-cover pointer-events-none" alt="Работа 3">
+                </div>
+                <div class="scroll-item w-[240px] sm:w-[280px] aspect-[9/16] bg-gray-900 rounded-xl overflow-hidden cursor-pointer border border-white/10 hover:border-red-600 transition" onclick="openLightbox('image', 'images4.jpg')">
+                    <img src="images4.jpg" class="w-full h-full object-cover pointer-events-none" alt="Работа 4">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="py-16 border-b border-white/10">
+        <div class="container mx-auto px-5">
+            <h2 class="text-3xl font-bold uppercase mb-10 border-l-4 border-red-600 pl-4">Отзывы клиентов</h2>
+            <div class="scroll-ribbon" id="reviews-scroll">
+                <!-- Отзыв 1 -->
+                <div class="scroll-item w-[300px] md:w-[350px] bg-gray-900/80 p-6 rounded-2xl border border-white/10 select-none">
+                    <div class="flex items-center gap-3 mb-4 border-b border-white/10 pb-4">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 text-red-600 flex items-center justify-center font-bold text-lg shrink-0">А</div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">г. Барнаул</span>
+                            <span class="font-bold text-lg leading-tight">Артём</span>
+                        </div>
+                    </div>
+                    <div class="text-red-500 mb-3 text-lg">★★★★★</div>
+                    <p class="text-gray-300 text-sm italic">«Сделали тонировку и автозвук — машина преобразилась! Ребята знают своё дело, подход серьезный. Советую Bunker 22 всем, кто ценит стиль и качество.»</p>
+                </div>
+                <!-- Отзыв 2 -->
+                <div class="scroll-item w-[300px] md:w-[350px] bg-gray-900/80 p-6 rounded-2xl border border-white/10 select-none">
+                    <div class="flex items-center gap-3 mb-4 border-b border-white/10 pb-4">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 text-red-600 flex items-center justify-center font-bold text-lg shrink-0">Е</div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">г. Барнаул</span>
+                            <span class="font-bold text-lg leading-tight">Екатерина</span>
+                        </div>
+                    </div>
+                    <div class="text-red-500 mb-3 text-lg">★★★★★</div>
+                    <p class="text-gray-300 text-sm italic">«Долго мучилась с запахом сырости в салоне. Озонирование + сухой туман сделали чудо! Теперь в авто свежесть как в премиум-классе.»</p>
+                </div>
+                <!-- Отзыв 3 -->
+                <div class="scroll-item w-[300px] md:w-[350px] bg-gray-900/80 p-6 rounded-2xl border border-white/10 select-none">
+                    <div class="flex items-center gap-3 mb-4 border-b border-white/10 pb-4">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 text-red-600 flex items-center justify-center font-bold text-lg shrink-0">Д</div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">г. Барнаул</span>
+                            <span class="font-bold text-lg leading-tight">Денис</span>
+                        </div>
+                    </div>
+                    <div class="text-red-500 mb-3 text-lg">★★★★★</div>
+                    <p class="text-gray-300 text-sm italic">«Отличная студия! Сделали шумоизоляцию и поменяли акустику, звук теперь мощный. Цены адекватные, работают чисто.»</p>
+                </div>
+                <!-- Отзыв 4 -->
+                <div class="scroll-item w-[300px] md:w-[350px] bg-gray-900/80 p-6 rounded-2xl border border-white/10 select-none">
+                    <div class="flex items-center gap-3 mb-4 border-b border-white/10 pb-4">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 text-red-600 flex items-center justify-center font-bold text-lg shrink-0">М</div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">г. Барнаул</span>
+                            <span class="font-bold text-lg leading-tight">Максим</span>
+                        </div>
+                    </div>
+                    <div class="text-red-500 mb-3 text-lg">★★★★★</div>
+                    <p class="text-gray-300 text-sm italic">«Полировка кузова просто огонь! Машина блестит как из салона. Керамика работает на 100%, вода скатывается моментально.»</p>
+                </div>
+                <!-- Отзыв 5 -->
+                <div class="scroll-item w-[300px] md:w-[350px] bg-gray-900/80 p-6 rounded-2xl border border-white/10 select-none">
+                    <div class="flex items-center gap-3 mb-4 border-b border-white/10 pb-4">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 text-red-600 flex items-center justify-center font-bold text-lg shrink-0">О</div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">г. Барнаул</span>
+                            <span class="font-bold text-lg leading-tight">Ольга</span>
+                        </div>
+                    </div>
+                    <div class="text-red-500 mb-3 text-lg">★★★★★</div>
+                    <p class="text-gray-300 text-sm italic">«Отдавала машину на химчистку салона перед продажей. Результат превзошел все ожидания! Салон выглядит как новый, ни единого пятнышка. Спасибо огромное!»</p>
+                </div>
+                <!-- Отзыв 6 -->
+                <div class="scroll-item w-[300px] md:w-[350px] bg-gray-900/80 p-6 rounded-2xl border border-white/10 select-none">
+                    <div class="flex items-center gap-3 mb-4 border-b border-white/10 pb-4">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 text-red-600 flex items-center justify-center font-bold text-lg shrink-0">С</div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">г. Барнаул</span>
+                            <span class="font-bold text-lg leading-tight">Сергей</span>
+                        </div>
+                    </div>
+                    <div class="text-red-500 mb-3 text-lg">★★★★★</div>
+                    <p class="text-gray-300 text-sm italic">«Делал бронепленку на фары и зону риска. Сделали идеально, ни одного пузырька. Пленка качественная, вообще не заметна на кузове. Рекомендую!»</p>
+                </div>
+                <!-- Отзыв 7 -->
+                <div class="scroll-item w-[300px] md:w-[350px] bg-gray-900/80 p-6 rounded-2xl border border-white/10 select-none">
+                    <div class="flex items-center gap-3 mb-4 border-b border-white/10 pb-4">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 text-red-600 flex items-center justify-center font-bold text-lg shrink-0">А</div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">г. Барнаул</span>
+                            <span class="font-bold text-lg leading-tight">Анна</span>
+                        </div>
+                    </div>
+                    <div class="text-red-500 mb-3 text-lg">★★★★★</div>
+                    <p class="text-gray-300 text-sm italic">«Заезжала на полировку и покрытие керамикой. Машина стала выглядеть лучше, чем при покупке в салоне! Цвет стал глубоким и насыщенным. Спасибо мастерам!»</p>
+                </div>
+                <!-- Отзыв 8 -->
+                <div class="scroll-item w-[300px] md:w-[350px] bg-gray-900/80 p-6 rounded-2xl border border-white/10 select-none">
+                    <div class="flex items-center gap-3 mb-4 border-b border-white/10 pb-4">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 text-red-600 flex items-center justify-center font-bold text-lg shrink-0">И</div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">г. Барнаул</span>
+                            <span class="font-bold text-lg leading-tight">Илья</span>
+                        </div>
+                    </div>
+                    <div class="text-red-500 mb-3 text-lg">★★★★★</div>
+                    <p class="text-gray-300 text-sm italic">«Снимал старую тонировку, которая пошла пузырями. Ребята всё аккуратно убрали, клей счистили, обогрев заднего стекла не повредили. Отличная работа.»</p>
+                </div>
+                <!-- Отзыв 9 -->
+                <div class="scroll-item w-[300px] md:w-[350px] bg-gray-900/80 p-6 rounded-2xl border border-white/10 select-none">
+                    <div class="flex items-center gap-3 mb-4 border-b border-white/10 pb-4">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 text-red-600 flex items-center justify-center font-bold text-lg shrink-0">Д</div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">г. Барнаул</span>
+                            <span class="font-bold text-lg leading-tight">Дмитрий</span>
+                        </div>
+                    </div>
+                    <div class="text-red-500 mb-3 text-lg">★★★★★</div>
+                    <p class="text-gray-300 text-sm italic">«Нанес антидождь на переднюю полусферу. В дождь ездить одно удовольствие, дворниками почти не пользуюсь. Однозначно стоит своих денег!»</p>
+                </div>
+                <!-- Отзыв 10 -->
+                <div class="scroll-item w-[300px] md:w-[350px] bg-gray-900/80 p-6 rounded-2xl border border-white/10 select-none">
+                    <div class="flex items-center gap-3 mb-4 border-b border-white/10 pb-4">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 text-red-600 flex items-center justify-center font-bold text-lg shrink-0">М</div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">г. Барнаул</span>
+                            <span class="font-bold text-lg leading-tight">Мария</span>
+                        </div>
+                    </div>
+                    <div class="text-red-500 mb-3 text-lg">★★★★★</div>
+                    <p class="text-gray-300 text-sm italic">«Делали полную химчистку салона с разбором. Убрали все пятна с сидений, пластик блестит, запах приятный. Машина как новая!»</p>
+                </div>
+                <!-- Отзыв 11 -->
+                <div class="scroll-item w-[300px] md:w-[350px] bg-gray-900/80 p-6 rounded-2xl border border-white/10 select-none">
+                    <div class="flex items-center gap-3 mb-4 border-b border-white/10 pb-4">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 text-red-600 flex items-center justify-center font-bold text-lg shrink-0">П</div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">г. Барнаул</span>
+                            <span class="font-bold text-lg leading-tight">Павел</span>
+                        </div>
+                    </div>
+                    <div class="text-red-500 mb-3 text-lg">★★★★★</div>
+                    <p class="text-gray-300 text-sm italic">«Закатал машину в круг тонировкой. Пленка отличная, изнутри всё видно, снаружи — глухой бункер. Сделали быстро и качественно.»</p>
+                </div>
+                <!-- Отзыв 12 -->
+                <div class="scroll-item w-[300px] md:w-[350px] bg-gray-900/80 p-6 rounded-2xl border border-white/10 select-none">
+                    <div class="flex items-center gap-3 mb-4 border-b border-white/10 pb-4">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 text-red-600 flex items-center justify-center font-bold text-lg shrink-0">Е</div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">г. Барнаул</span>
+                            <span class="font-bold text-lg leading-tight">Елена</span>
+                        </div>
+                    </div>
+                    <div class="text-red-500 mb-3 text-lg">★★★★★</div>
+                    <p class="text-gray-300 text-sm italic">«Приезжала на мойку дисков и сухой туман. Диски отмыли от въевшейся пыли колодок, а в салоне теперь пахнет новым авто. Очень довольна!»</p>
+                </div>
+                <!-- Отзыв 13 -->
+                <div class="scroll-item w-[300px] md:w-[350px] bg-gray-900/80 p-6 rounded-2xl border border-white/10 select-none">
+                    <div class="flex items-center gap-3 mb-4 border-b border-white/10 pb-4">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 text-red-600 flex items-center justify-center font-bold text-lg shrink-0">А</div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">г. Барнаул</span>
+                            <span class="font-bold text-lg leading-tight">Алексей</span>
+                        </div>
+                    </div>
+                    <div class="text-red-500 mb-3 text-lg">★★★★★</div>
+                    <p class="text-gray-300 text-sm italic">«Отличный сервис! Делал полировку фар — прозрел ночью на трассе. Фары стали прозрачными, как слеза. Всем советую Бункер 22.»</p>
+                </div>
+                <!-- Отзыв 14 -->
+                <div class="scroll-item w-[300px] md:w-[350px] bg-gray-900/80 p-6 rounded-2xl border border-white/10 select-none">
+                    <div class="flex items-center gap-3 mb-4 border-b border-white/10 pb-4">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 text-red-600 flex items-center justify-center font-bold text-lg shrink-0">В</div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">г. Барнаул</span>
+                            <span class="font-bold text-lg leading-tight">Виктор</span>
+                        </div>
+                    </div>
+                    <div class="text-red-500 mb-3 text-lg">★★★★★</div>
+                    <p class="text-gray-300 text-sm italic">«Оклеивал зоны под ручками, чтобы не царапать ногтями. Мелочь, а приятно. Сделали быстро, пленку не видно. Спасибо!»</p>
+                </div>
+                <!-- Отзыв 15 -->
+                <div class="scroll-item w-[300px] md:w-[350px] bg-gray-900/80 p-6 rounded-2xl border border-white/10 select-none">
+                    <div class="flex items-center gap-3 mb-4 border-b border-white/10 pb-4">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 text-red-600 flex items-center justify-center font-bold text-lg shrink-0">Н</div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">г. Барнаул</span>
+                            <span class="font-bold text-lg leading-tight">Наталья</span>
+                        </div>
+                    </div>
+                    <div class="text-red-500 mb-3 text-lg">★★★★★</div>
+                    <p class="text-gray-300 text-sm italic">«Лучшая детейлинг-студия в Барнауле! Делала комплекс: химчистка, полировка, керамика. Машину не узнать. Ребята настоящие профессионалы.»</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" class="py-16">
+        <div class="container mx-auto px-5 text-center">
+            <h2 class="text-3xl font-bold uppercase mb-8">Связь с нами</h2>
+            <p class="text-gray-400 mb-2">г. Барнаул, ул. 280-летия Барнаула, 24</p>
+            <p class="text-gray-400 mb-8">Ежедневно: 11:00 – 24:00</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://t.me/bunker22demo" target="_blank" class="bg-red-600 text-white px-8 py-4 rounded-full font-bold hover:bg-red-700 transition">Написать в Telegram</a>
+                <a href="tel:+79132125079" class="border-2 border-red-600 text-white px-8 py-4 rounded-full font-bold hover:bg-red-600/10 transition">Позвонить</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" onclick="closeLightbox()">
+        <span class="close-btn" onclick="closeLightbox()">&times;</span>
+        <div id="lightbox-content" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <!-- Скрипты -->
+    <script>
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxContent = document.getElementById('lightbox-content');
+
+        function openLightbox(type, src) {
+            lightboxContent.innerHTML = ''; // Очищаем
+            if (type === 'image') {
+                const img = document.createElement('img');
+                img.src = src;
+                lightboxContent.appendChild(img);
+            } else if (type === 'video') {
+                const video = document.createElement('video');
+                video.src = src;
+                video.controls = true;
+                video.autoplay = true;
+                video.playsInline = true;
+                lightboxContent.appendChild(video);
+            }
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Блокируем скролл страницы
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            lightboxContent.innerHTML = ''; // Останавливаем видео
+            document.body.style.overflow = ''; // Возвращаем скролл
+        }
+
+        // Drag to scroll logic for ribbons
+        const ribbons = document.querySelectorAll('.scroll-ribbon');
+        ribbons.forEach(slider => {
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            slider.addEventListener('mousedown', (e) => {
+                isDown = true;
+                slider.style.cursor = 'grabbing';
+                slider.style.scrollSnapType = 'none'; // Отключаем привязку при драге
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
+            });
+            slider.addEventListener('mouseleave', () => {
+                isDown = false;
+                slider.style.cursor = '';
+                slider.style.scrollSnapType = 'x mandatory';
+            });
+            slider.addEventListener('mouseup', () => {
+                isDown = false;
+                slider.style.cursor = '';
+                slider.style.scrollSnapType = 'x mandatory';
+            });
+            slider.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 2;
+                slider.scrollLeft = scrollLeft - walk;
+            });
+        });
+    </script>
+</body>
+</html>
